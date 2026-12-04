@@ -42,6 +42,7 @@ type CompanyConfig = {
   logoUrl: string;
   stampUrl: string;
   signUrl: string;
+  watermarkUrl?: string;
   footerLine1: string;
   footerLine2: string;
   filePrefix: string;
@@ -88,6 +89,7 @@ const DEFAULT_COMPANIES_CONFIG: Record<string, Omit<CompanyConfig, "id">> = {
     logoUrl: "/suchidarta/extracted/netreshwori_image4.jpeg",
     stampUrl: "/suchidarta/extracted/netreshwori_image2.png",
     signUrl: "/suchidarta/extracted/netreshwori_image3.png",
+    watermarkUrl: "/suchidarta/extracted/netreshwori_image4.jpeg",
     footerLine1: "Tokha Municipality-12, Kathmandu, Nepal",
     footerLine2: "E-mail:- netreshworiconsultancy@gmail.com  Ph.:- +977-9851217152",
     filePrefix: "Suchidarta of Netreshwori for",
@@ -110,6 +112,7 @@ const DEFAULT_COMPANIES_CONFIG: Record<string, Omit<CompanyConfig, "id">> = {
     logoUrl: "/suchidarta/extracted/diligent_image3.png",
     stampUrl: "/suchidarta/extracted/diligent_image1.jpeg",
     signUrl: "/suchidarta/extracted/diligent_image2.png",
+    watermarkUrl: "/suchidarta/extracted/diligent_image3.png",
     footerLine1: "Anamnagar, Kathmandu, Nepal",
     footerLine2: "Email : - dengineeringsolution@gmail.com  Mob: - +977-9851344460",
     filePrefix: "Diligent Suchidarta For",
@@ -132,6 +135,7 @@ const DEFAULT_COMPANIES_CONFIG: Record<string, Omit<CompanyConfig, "id">> = {
     logoUrl: "/suchidarta/extracted/mastamandali_image4.jpeg",
     stampUrl: "/suchidarta/extracted/mastamandali_image2.png",
     signUrl: "/suchidarta/extracted/mastamandali_image3.png",
+    watermarkUrl: "/suchidarta/extracted/mastamandali_image4.jpeg",
     footerLine1: "Nagarjun Municipality-4, Bafal, Kathmandu, Nepal",
     footerLine2: "E-Mail:- Simkhadasujan30@gmail.com  Mob: - +977-9851217190",
     filePrefix: "Mastamandali Suchidarta For",
@@ -217,13 +221,19 @@ function buildPage1HTML(
 
   const checkSvg = `<svg width="13" height="13" viewBox="0 0 16 16" style="display:block;margin:0 auto;"><path d="M2.5 8.5L6.2 12.2L13.5 3.8" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   const tickBox = (checked: boolean) =>
-    `<span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:19px;border:1px solid #000000;vertical-align:middle;margin:0 5px;background:#ffffff;">${checked ? checkSvg : ""}</span>`;
+    `<span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:19px;border:1px solid #000000;vertical-align:middle;margin:0 5px;background:transparent;">${checked ? checkSvg : ""}</span>`;
+
+  const watermarkHtml = cfg.watermarkUrl
+    ? `<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:0;">
+         <img src="${cfg.watermarkUrl}" crossorigin="anonymous" style="width:430px;height:430px;object-fit:contain;opacity:0.14;" />
+       </div>`
+    : "";
 
   return `
-    <div style="width:794px;height:1123px;background:#ffffff;color:#000000;padding:28px 44px 22px 44px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;font-family:'NotoSansDevanagari','Nirmala UI',sans-serif;overflow:hidden;">
-      
+    <div style="position:relative;width:794px;height:1123px;background:#ffffff;color:#000000;padding:28px 44px 22px 44px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;font-family:'NotoSansDevanagari','Nirmala UI',sans-serif;overflow:hidden;">
+      ${watermarkHtml}
       <!-- TOP SECTION: LETTERHEAD + FORM -->
-      <div>
+      <div style="position:relative;z-index:1;">
         <!-- COMPANY LETTERHEAD -->
         <div style="display:flex;align-items:center;gap:16px;padding-bottom:8px;">
           <div style="width:88px;height:78px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
@@ -377,7 +387,7 @@ function buildPage1HTML(
       </div>
 
       <!-- BOTTOM FOOTER -->
-      <div style="border-top:2px solid ${cfg.accentColor};padding-top:6px;text-align:center;font-family:'Times New Roman',Georgia,serif;font-size:12.5px;font-weight:700;color:#111827;line-height:1.4;">
+      <div style="position:relative;z-index:1;border-top:2px solid ${cfg.accentColor};padding-top:6px;text-align:center;font-family:'Times New Roman',Georgia,serif;font-size:12.5px;font-weight:700;color:#111827;line-height:1.4;">
         <div>${escapeHtml(cfg.footerLine1)}</div>
         <div>${escapeHtml(cfg.footerLine2)}</div>
       </div>
